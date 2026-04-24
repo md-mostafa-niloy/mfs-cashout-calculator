@@ -1,66 +1,70 @@
-import Hero from './components/Hero';
-import VideoSection from './components/VideoSection';
-import Introduction from './components/Introduction';
-import Tutorial from './components/Tutorial';
-import PromoCodeSection from './components/PromoCodeSection';
-import CardComparison from './components/CardComparison';
-import FeeStructure from './components/FeeStructure';
-import Reviews from './components/Reviews';
+import { headers } from 'next/headers';
+import ComparisonCalculator from '../components/ComparisonCalculator';
 
-export const metadata = {
-  title: 'RedotPay Promo Code & Crypto Card Deals | Claim $10 USD Bonus',
-  description: 'Get the latest RedotPay promo codes and referral deals. Use code kzfx8 to claim your $10 USD sign-up bonus, get 20% off your crypto card, and spend crypto globally.',
-  keywords: 'RedotPay, RedotPay promo code, RedotPay referral code, crypto card, virtual crypto card, physical crypto card, RedotPay bonus, kzfx8, cryptocurrency payment',
-  authors: [{ name: 'RedotPay Deals' }],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata() {
+  const headersList = await headers();
+  const host = headersList.get('host') || '';
+  const protocol = headersList.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
+  const domain = host ? `${protocol}://${host}` : '';
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "MFS Cashout Calculator Bangladesh",
+    "description": "Compare cashout charges for all major MFS providers in Bangladesh. Calculate bKash, Nagad, Rocket, and Upay cashout fees instantly.",
+    "url": `${domain}/`,
+    "provider": {
+      "@type": "Organization",
+      "name": "Visernic Limited"
+    }
+  };
+
+  return {
+    title: 'MFS Cashout Calculator - bKash, Nagad, Rocket, Upay Charge',
+    description: 'Compare cashout charges for all major MFS providers in Bangladesh. Calculate bKash, Nagad, Rocket, and Upay cashout fees instantly.',
+    keywords: 'MFS calculator, bKash cashout charge, Nagad cashout charge, Rocket cashout fee, Upay charge, Bangladesh MFS, cashout calculator',
+    authors: [{ name: 'Mostafa Niloy' }],
+    creator: 'Visernic Limited',
+    publisher: 'Mostafa Niloy',
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  openGraph: {
-    title: 'RedotPay Promo Code & Crypto Card Deals | Claim $10 USD Bonus',
-    description: 'Get the latest RedotPay promo codes and referral deals. Use code kzfx8 to claim your $10 USD sign-up bonus, get 20% off your crypto card, and spend crypto globally.',
-    url: 'https://redotpay.visernic.info',
-    siteName: 'RedotPay Deals',
-    images: [
-      {
-        url: '/seo.png',
-        width: 1200,
-        height: 630,
-        alt: 'RedotPay Promo Codes and Deals',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'RedotPay Promo Code & Crypto Card Deals | Claim $10 USD Bonus',
-    description: 'Get the latest RedotPay promo codes and referral deals. Use code kzfx8 to claim your $10 USD sign-up bonus, get 20% off your crypto card, and spend crypto globally.',
-    images: ['/seo.png'],
-  },
-  alternates: {
-    canonical: 'https://redotpay.visernic.info',
-  },
-};
+    },
+    openGraph: {
+      title: 'MFS Cashout Calculator - bKash, Nagad, Rocket, Upay',
+      description: 'Compare cashout charges for all major MFS providers in Bangladesh. Calculate fees instantly.',
+      url: `${domain}/`,
+      siteName: 'MFS Charge Calculator',
+      images: [
+        {
+          url: '/seo-image.png',
+          width: 1200,
+          height: 630,
+          alt: 'MFS Cashout Calculator Bangladesh',
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'MFS Cashout Calculator - Compare Charges Instantly',
+      description: 'Calculate bKash, Nagad, Rocket, and Upay cashout fees instantly.',
+      images: ['/seo-image.png'],
+    },
+    alternates: {
+      canonical: `${domain}/`,
+    },
+  };
+}
 
 export default function Home() {
-  return (
-    <main>
-      <Hero />
-      <VideoSection />
-      <Introduction />
-      <Tutorial />
-      <PromoCodeSection />
-      <CardComparison />
-      <FeeStructure />
-      <Reviews />
-    </main>
-  );
+  return <ComparisonCalculator />;
 }

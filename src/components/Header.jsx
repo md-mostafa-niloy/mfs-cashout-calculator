@@ -1,117 +1,164 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { FiMenu, FiX, FiArrowRight } from 'react-icons/fi';
+import { useContext, useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { FiHome, FiSmartphone, FiGlobe } from 'react-icons/fi';
+import { LangContext } from '../context/LangContext';
+
+const navItems = [
+  { path: '/', label: { en: 'Home', bn: 'হোম' }, shortLabel: 'HOME', color: '#16a34a', activeBg: 'rgba(22,163,74,0.08)' },
+  { path: '/bkash-cashout-calculator', label: { en: 'bKash', bn: 'বিকাশ' }, shortLabel: 'BKASH', color: '#E2136E', activeBg: 'rgba(226,19,110,0.08)', logo: '/bkash.png' },
+  { path: '/nagad-cashout-calculator', label: { en: 'Nagad', bn: 'নগদ' }, shortLabel: 'নগদ', color: '#E84E0F', activeBg: 'rgba(232,78,15,0.08)', logo: '/Nagad.png' },
+  { path: '/rocket-cashout-calculator', label: { en: 'Rocket', bn: 'রকেট' }, shortLabel: 'ROCKET', color: '#7B2D8B', activeBg: 'rgba(123,45,139,0.08)', logo: '/rocket.png' },
+  { path: '/upay-cashout-calculator', label: { en: 'Upay', bn: 'উপায়' }, shortLabel: 'UPAY', color: '#1565C0', activeBg: 'rgba(21,101,192,0.08)', logo: '/upay.png' }
+];
+
+const t = {
+  en: {
+    siteTitle: 'MFS Charge',
+    siteSubtitle: 'Calculator',
+    switchLang: 'বাংলা',
+  },
+  bn: {
+    siteTitle: 'MFS চার্জ',
+    siteSubtitle: 'ক্যালকুলেটর',
+    switchLang: 'English',
+  }
+};
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const { lang, setLang } = useContext(LangContext);
+  const activeNav = navItems.find(n => n.path === pathname) || navItems[0];
+  const text = t[lang];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Promo Codes', href: '#promo-codes' },
-    { name: 'Tutorial', href: '#tutorial' },
-    { name: 'Card Plans', href: '#cards' },
-    { name: 'Reviews', href: '#reviews' }
-  ];
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+      window.location.reload(true);
+    }
+  };
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
-        scrolled 
-          ? 'bg-white/90 backdrop-blur-xl shadow-md border-b border-gray-200/50 py-1' 
-          : 'bg-white/50 backdrop-blur-md border-b border-transparent py-2'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative">
-        <div className="flex justify-between items-center h-16 w-full">
-          
-          <div className="flex items-center flex-shrink-0">
-            <a href="/" className="block group">
-              <img 
-                src="/logo.svg" 
-                alt="Brand Logo" 
-                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </a>
-          </div>
-
-          <nav className="hidden md:flex items-center space-x-8 min-w-0 flex-1 justify-center">
-            {navLinks.map((link) => (
+    <>
+      <header className="sticky top-0 z-50 w-full">
+        <div className="bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.04)] transition-all duration-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-14 md:h-16 lg:h-18 gap-2 md:gap-4">
+              
               <a 
-                key={link.name}
-                href={link.href} 
-                className="relative text-gray-700 hover:text-red-600 font-semibold text-sm transition-colors duration-300 group py-2"
+                href="/" 
+                onClick={handleLogoClick}
+                className="flex items-center gap-2 md:gap-3 group shrink-0 transition-transform active:scale-95"
               >
-                {link.name}
-                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-red-600 group-hover:w-full group-hover:left-0 transition-all duration-300 ease-out rounded-full"></span>
+                <div
+                  className="w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300"
+                  style={{ background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)' }}
+                >
+                  <FiSmartphone className="text-white text-lg md:text-xl" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-black text-gray-900 text-sm md:text-base lg:text-lg tracking-tight leading-none uppercase">
+                    {text.siteTitle}
+                  </span>
+                  <span className="text-[10px] md:text-xs text-gray-400 font-bold tracking-widest leading-none mt-1">
+                    {text.siteSubtitle}
+                  </span>
+                </div>
               </a>
-            ))}
-          </nav>
 
-          <div className="flex items-center space-x-4 flex-shrink-0 z-50">
-            <a
-              href="https://url.hk/i/en/kzfx8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-[0_4px_12px_rgba(220,38,38,0.25)] hover:shadow-[0_6px_20px_rgba(220,38,38,0.4)] transition-all duration-300 hover:-translate-y-0.5 group"
-            >
-              <span>Get Started</span>
-              <FiArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-            </a>
+              <nav className="hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-center px-4">
+                {navItems.map((item) => {
+                  const isActive = pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      href={item.path}
+                      className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-xl font-bold text-xs lg:text-sm transition-all duration-200 hover:bg-gray-50 whitespace-nowrap"
+                      style={{ 
+                        background: isActive ? item.activeBg : 'transparent', 
+                        color: isActive ? item.color : '#64748b' 
+                      }}
+                    >
+                      {item.logo ? (
+                        <div className="w-5 h-5 rounded-full overflow-hidden bg-white flex items-center justify-center shadow-sm shrink-0 border border-gray-50">
+                          <img src={item.logo} alt="" className="w-full h-full object-contain p-0.5" />
+                        </div>
+                      ) : (
+                        <FiHome className="text-base" />
+                      )}
+                      <span className="tracking-wide uppercase">{item.label[lang]}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
 
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden relative p-2 rounded-xl text-gray-700 bg-gray-100/50 border border-gray-200/50 hover:bg-red-50 hover:text-red-600 hover:border-red-100 transition-colors focus:outline-none flex-shrink-0"
-              aria-label="Toggle menu"
-            >
-              <div className="relative w-6 h-6 flex items-center justify-center">
-                <FiMenu className={`absolute w-6 h-6 transition-all duration-300 transform ${mobileMenuOpen ? 'rotate-90 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'}`} />
-                <FiX className={`absolute w-6 h-6 transition-all duration-300 transform ${mobileMenuOpen ? 'rotate-0 opacity-100 scale-100' : '-rotate-90 opacity-0 scale-50'}`} />
+              <div className="flex items-center gap-2 md:gap-3 shrink-0">
+                <button
+                  onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
+                  className="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-[11px] md:text-xs font-black border border-gray-200 bg-white hover:bg-gray-50 hover:border-gray-300 transition-all active:scale-95 shadow-sm whitespace-nowrap uppercase tracking-tighter"
+                  style={{ color: '#475569' }}
+                >
+                  <FiGlobe className="text-sm md:text-base" />
+                  {text.switchLang}
+                </button>
+                
+                <div
+                  className="md:hidden flex items-center justify-center h-8 px-3 rounded-lg text-[10px] font-black uppercase tracking-widest"
+                  style={{ background: activeNav.activeBg, color: activeNav.color }}
+                >
+                  {activeNav.shortLabel}
+                </div>
               </div>
-            </button>
+
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div 
-        className={`md:hidden absolute top-full left-0 right-0 bg-white shadow-2xl overflow-hidden transition-all duration-400 ease-in-out border-t border-gray-100 ${
-          mobileMenuOpen ? "max-h-[500px] opacity-100 visible" : "max-h-0 opacity-0 invisible"
-        }`}
+      <nav
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-2 pb-2 pointer-events-none"
       >
-        <nav className="flex flex-col px-4 py-6 space-y-3 bg-white w-full">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="block px-4 py-3 text-gray-700 font-bold hover:text-red-600 bg-gray-50 hover:bg-red-50 rounded-xl transition-colors border border-transparent hover:border-red-100"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-          
-          <div className="pt-4 pb-2">
-            <a
-              href="https://url.hk/i/en/kzfx8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-2 w-full bg-gradient-to-r from-red-600 to-rose-600 text-white px-6 py-4 rounded-xl font-bold shadow-lg shadow-red-600/20 active:scale-95 transition-transform"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span>Get Started</span>
-              <FiArrowRight className="w-5 h-5" />
-            </a>
-          </div>
-        </nav>
-      </div>
-    </header>
+        <div 
+          className="bg-white/90 backdrop-blur-2xl border border-gray-200/50 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] rounded-2xl flex items-center justify-around py-2 px-1 pointer-events-auto"
+        >
+          {navItems.map((item) => {
+            const isActive = pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                href={item.path}
+                className="flex flex-col items-center gap-1 flex-1 py-1 transition-all"
+              >
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 border border-transparent"
+                  style={{ 
+                    background: isActive ? item.activeBg : 'transparent',
+                    borderColor: isActive ? 'rgba(0,0,0,0.03)' : 'transparent',
+                    transform: isActive ? 'translateY(-2px)' : 'none'
+                  }}
+                >
+                  {item.logo ? (
+                    <div className="w-7 h-7 rounded-full overflow-hidden bg-white shadow-sm flex items-center justify-center p-1">
+                      <img src={item.logo} alt="" className="w-full h-full object-contain" />
+                    </div>
+                  ) : (
+                    <FiHome className="text-xl" style={{ color: isActive ? item.color : '#94a3b8' }} />
+                  )}
+                </div>
+                <span
+                  className="text-[9px] font-black tracking-tighter leading-none uppercase"
+                  style={{ color: isActive ? item.color : '#94a3b8' }}
+                >
+                  {item.label[lang]}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }
